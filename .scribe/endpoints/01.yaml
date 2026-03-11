@@ -1,0 +1,187 @@
+name: Projects
+description: |-
+
+  Endpoints for managing projects.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/projects
+    metadata:
+      custom: []
+      groupName: Projects
+      groupDescription: |-
+
+        Endpoints for managing projects.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create a new project.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      client_id:
+        custom: []
+        name: client_id
+        description: "The ID of the user with 'client' role."
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      title:
+        custom: []
+        name: title
+        description: 'The title of the project.'
+        required: true
+        example: 'Approvox Backend'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'The detailed description.'
+        required: true
+        example: 'Build a robust multi-tenant SaaS.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      payment_term:
+        custom: []
+        name: payment_term
+        description: 'Payment terms (FIXED_PRICE, MILESTONES).'
+        required: true
+        example: MILESTONES
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      client_id: 2
+      title: 'Approvox Backend'
+      description: 'Build a robust multi-tenant SaaS.'
+      payment_term: MILESTONES
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+           "data": {
+             "id": 1,
+             "title": "Approvox Backend",
+             "status": "PENDING",
+             "isLocked": false,
+             "canAcceptAdjustments": false,
+             "client": { "id": 2, "name": "Acme Corp" }
+           }
+          }
+        headers: []
+        description: ''
+    responseFields:
+      isLocked:
+        custom: []
+        name: isLocked
+        description: 'Indicates if the project is in a terminal state (COMPLETED) or has been signed.'
+        required: false
+        example: null
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      canAcceptAdjustments:
+        custom: []
+        name: canAcceptAdjustments
+        description: 'Indicates if the project status allows client feedback.'
+        required: false
+        example: null
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/projects/{project_id}/start-development'
+    metadata:
+      custom: []
+      groupName: Projects
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Move project to DEVELOPING status.'
+      description: 'Validates that milestone totals match the agreed price before allowing transition.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_id:
+        custom: []
+        name: project_id
+        description: 'The ID of the project.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      project_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "message": "Project moved to DEVELOPING status.",
+           "project": { "id": 1, "status": "DEVELOPING" }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 422
+        content: |-
+          {
+           "message": "Milestone totals (0.00) do not match the agreed price (1000.00).",
+           "code": "UNPROCESSABLE_ENTITY"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

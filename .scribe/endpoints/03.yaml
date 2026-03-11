@@ -1,0 +1,256 @@
+name: Financials
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/projects/{project_id}/time-logs'
+    metadata:
+      custom: []
+      groupName: Financials
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Log Time'
+      description: |-
+        Record hours spent on a specific project.
+        Only allowed for Admin and Team Member roles.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_id:
+        custom: []
+        name: project_id
+        description: 'The ID of the project.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      project:
+        custom: []
+        name: project
+        description: 'The ID of the project.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      project_id: 16
+      project: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      hours_spent:
+        custom: []
+        name: hours_spent
+        description: 'The number of hours spent.'
+        required: true
+        example: 2.5
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      date:
+        custom: []
+        name: date
+        description: 'The date of the work.'
+        required: true
+        example: '2024-03-08'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Brief description of work done.'
+        required: true
+        example: 'Bug fixing in Auth module.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      hours_spent: 2.5
+      date: '2024-03-08'
+      description: 'Bug fixing in Auth module.'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+           "message": "Time logged successfully.",
+           "data": { "id": 1, "hours_spent": 2.5, "date": "2024-03-08" }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/projects/{project_id}/profitability'
+    metadata:
+      custom: []
+      groupName: Financials
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Project Profitability'
+      description: 'Get a financial summary for a project, including income, costs, and profit margin.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_id:
+        custom: []
+        name: project_id
+        description: 'The ID of the project.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      project:
+        custom: []
+        name: project
+        description: 'The ID of the project.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      project_id: 16
+      project: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "summary": {
+             "agreed_price": 10000,
+             "total_cost": 4500,
+             "gross_profit": 5500,
+             "margin_percentage": 55
+           }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/quotations/{quotation_id}/accept'
+    metadata:
+      custom: []
+      groupName: Financials
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Accept a quotation.'
+      description: 'Sets the final price, moves project to PREPARING, and generates the digital contract.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      quotation_id:
+        custom: []
+        name: quotation_id
+        description: 'The ID of the quotation.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      quotation:
+        custom: []
+        name: quotation
+        description: 'The ID of the quotation.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      quotation_id: 16
+      quotation: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      final_price:
+        custom: []
+        name: final_price
+        description: 'The agreed final price.'
+        required: true
+        example: 1250.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      final_price: 1250.0
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "data": {
+             "id": 1,
+             "title": "Project Title",
+             "status": "PREPARING",
+             "agreedPrice": 1250.00
+           }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

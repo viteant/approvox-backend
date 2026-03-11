@@ -1,0 +1,90 @@
+name: Admin
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/admin/dashboard
+    metadata:
+      custom: []
+      groupName: Admin
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get global statistics.'
+      description: 'Returns a summary of projects, financials, and team capacity.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "data": {
+             "revenueForecast": 5000.50,
+             "financialHealth": { "totalRevenue": 10000, "totalCost": 4500 }
+           }
+          }
+        headers: []
+        description: ''
+    responseFields:
+      projectMetrics:
+        custom: []
+        name: projectMetrics
+        description: 'Total project counts grouped by ProjectStatus.'
+        required: false
+        example: null
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      financialHealth:
+        custom: []
+        name: financialHealth
+        description: 'Revenue vs. Cost (Sum of agreed prices vs sum of logged hours * rates).'
+        required: false
+        example: null
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      teamCapacity:
+        custom: []
+        name: teamCapacity
+        description: 'Team members and their count of active adjustments.'
+        required: false
+        example: null
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      revenueForecast:
+        custom: []
+        name: revenueForecast
+        description: 'Sum of unpaid milestones for projects in DEVELOPING/REVIEWING.'
+        required: false
+        example: null
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    auth: []
+    controller: null
+    method: null
+    route: null
