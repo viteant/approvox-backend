@@ -9,7 +9,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Services\ProjectFinancialService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 /**
  * @group Projects
@@ -22,6 +21,7 @@ class ProjectStatusController extends Controller
      * Validates that milestone totals match the agreed price before allowing transition.
      *
      * @authenticated
+     *
      * @response 200 {
      *  "message": "Project moved to DEVELOPING status.",
      *  "project": { "id": 1, "status": "DEVELOPING" }

@@ -15,6 +15,5 @@ class ProjectStatusChanged
     public function __construct(
         public Project $project,
         public ?\App\Enums\ProjectStatus $oldStatus = null
-    ) {
-    }
+    ) {}
 }

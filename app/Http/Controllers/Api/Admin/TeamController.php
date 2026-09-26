@@ -5,16 +5,14 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Admin\TeamResource;
-use App\Models\User;
-use App\Enums\UserRole;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use App\Http\Requests\Admin\StoreTeamRequest;
 use App\Http\Requests\Admin\UpdateTeamRequest;
+use App\Http\Resources\Admin\TeamResource;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 /**
  * @group Admin / Team Management
@@ -23,18 +21,20 @@ class TeamController extends Controller
 {
     /**
      * List Team Members
-     * 
+     *
      * Get a list of all internal team members (Admins and Team Members).
      * Supports searching, sorting, and pagination.
-     * 
+     *
      * @authenticated
+     *
      * @queryParam search string Filter by name, email, or job title. Example: dev
      * @queryParam is_active boolean Filter by active status. Omit to return all. Example: true
      * @queryParam sort_by string Field to sort by (name, email, role, is_active, job_title, created_at). Default: created_at. Example: name
      * @queryParam sort_order string Sort direction (asc, desc). Default: desc. Example: asc
      * @queryParam per_page integer Items per page. Default: 15. Example: 25
-     * 
+     *
      * @apiResourceCollection App\Http\Resources\Admin\TeamResource
+     *
      * @apiResourceModel App\Models\User
      */
     public function index(Request $request): AnonymousResourceCollection
@@ -45,7 +45,7 @@ class TeamController extends Controller
 
         // Search
         if ($request->has('search')) {
-            $search = $request->get('search');
+            $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%")
@@ -55,12 +55,12 @@ class TeamController extends Controller
 
         // Filter by is_active
         if ($request->has('is_active')) {
-            $query->where('is_active', filter_var($request->get('is_active'), FILTER_VALIDATE_BOOLEAN));
+            $query->where('is_active', filter_var($request->input('is_active'), FILTER_VALIDATE_BOOLEAN));
         }
 
         // Sort
-        $sortBy = $request->get('sort_by', 'created_at');
-        $sortOrder = $request->get('sort_order', 'desc');
+        $sortBy = $request->input('sort_by', 'created_at');
+        $sortOrder = $request->input('sort_order', 'desc');
 
         $allowedSorts = ['name', 'email', 'role', 'is_active', 'job_title', 'created_at'];
         if (in_array($sortBy, $allowedSorts)) {
@@ -68,18 +68,20 @@ class TeamController extends Controller
         }
 
         return TeamResource::collection(
-            $query->paginate($request->get('per_page', 15))
+            $query->paginate($request->input('per_page', 15))
         );
     }
 
     /**
      * Create Team Member
-     * 
+     *
      * Create a new internal team member. An auto-generated password will be created,
      * and the user will be forced to change it on first login.
-     * 
+     *
      * @authenticated
+     *
      * @apiResource App\Http\Resources\Admin\TeamResource
+     *
      * @apiResourceModel App\Models\User
      */
     public function store(StoreTeamRequest $request): TeamResource
@@ -104,6 +106,7 @@ class TeamController extends Controller
      * ignored for non-admin users.
      *
      * @authenticated
+     *
      * @urlParam user int required The ID of the team member to update. Example: 3
      *
      * @bodyParam name string The full name of the team member. Example: Jane Doe
@@ -113,6 +116,7 @@ class TeamController extends Controller
      * @bodyParam hourly_rate number The billable hourly rate (Admin only). Example: 95.00
      *
      * @apiResource App\Http\Resources\Admin\TeamResource
+     *
      * @apiResourceModel App\Models\User
      *
      * @response 403 {
@@ -124,7 +128,7 @@ class TeamController extends Controller
         $validated = $request->validated();
 
         // Only Admin can change hourly_rate
-        if (!$request->user()->isAdmin() && isset($validated['hourly_rate'])) {
+        if (! $request->user()->isAdmin() && isset($validated['hourly_rate'])) {
             unset($validated['hourly_rate']);
         }
 
@@ -135,12 +139,12 @@ class TeamController extends Controller
 
     /**
      * Offboard Team Member
-     * 
+     *
      * Unactive a team member. This preserves their history in the system.
      * Members with active time logs cannot be deleted (returns 422).
-     * 
+     *
      * @authenticated
-     * 
+     *
      * @response 200 {
      *  "message": "Team member offboarded successfully."
      * }
@@ -160,15 +164,16 @@ class TeamController extends Controller
         if ($user->timeLogs()->exists()) {
             return response()->json([
                 'message' => 'Cannot delete user with active time logs.',
-                'code' => 'ACTIVE_LOGS_FOUND'
+                'code' => 'ACTIVE_LOGS_FOUND',
             ], 422);
         }
 
         $user->is_active = false;
         $user->save();
+        $user->delete();
 
         return response()->json([
-            'message' => 'Team member offboarded successfully.'
+            'message' => 'Team member offboarded successfully.',
         ]);
     }
 
@@ -179,8 +184,9 @@ class TeamController extends Controller
      * emailed to the user, and they will be forced to change it on their next login.
      *
      * @authenticated
+     *
      * @urlParam user int required The ID of the team member. Example: 3
-     * 
+     *
      * @response 200 {
      *  "message": "Password reset successfully. An email has been sent to the user."
      * }
@@ -189,7 +195,7 @@ class TeamController extends Controller
     {
         $this->authorize('manage', $user);
 
-        if (!$user->isTeamMember() && (!$user->isAdmin() || $user->id !== $user->id)) {
+        if (! $user->isTeamMember() && (! $user->isAdmin() || $user->id !== $user->id)) {
             return response()->json(['message' => 'User is not a team member.'], 403);
         }
 

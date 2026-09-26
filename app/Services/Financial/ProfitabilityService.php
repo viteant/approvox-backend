@@ -21,9 +21,9 @@ class ProfitabilityService
         $agreedPrice = (float) $project->agreed_price;
         $totalCost = (float) $project->total_cost;
         $grossProfit = $agreedPrice - $totalCost;
-        
-        $marginPercentage = $agreedPrice > 0 
-            ? ($grossProfit / $agreedPrice) * 100 
+
+        $marginPercentage = $agreedPrice > 0
+            ? ($grossProfit / $agreedPrice) * 100
             : 0.0;
 
         return [

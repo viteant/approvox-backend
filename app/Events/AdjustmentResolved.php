@@ -12,7 +12,5 @@ class AdjustmentResolved
 {
     use Dispatchable, SerializesModels;
 
-    public function __construct(public Adjustment $adjustment)
-    {
-    }
+    public function __construct(public Adjustment $adjustment) {}
 }

@@ -1,12 +1,12 @@
 <?php
 
-use App\Models\User;
+use App\Enums\PaymentTerm;
+use App\Enums\ProjectStatus;
 use App\Enums\UserRole;
+use App\Models\Milestone;
 use App\Models\Project;
 use App\Models\Quotation;
-use App\Models\Milestone;
-use App\Enums\ProjectStatus;
-use App\Enums\PaymentTerm;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 
@@ -29,7 +29,7 @@ it('updates project price when a quotation is accepted', function () {
         ]);
 
     $response->assertStatus(200);
-    
+
     $project->refresh();
     expect((float) $project->agreed_price)->toBe(950.00);
     expect($project->status)->toBe(ProjectStatus::PREPARING);
@@ -56,7 +56,7 @@ it('prevents moving to DEVELOPING if milestones do not match the total price', f
 
     // Add another milestone to match (sum = 1000)
     Milestone::factory()->create(['project_id' => $project->id, 'fixed_amount' => 200]);
-    
+
     $response = $this->actingAs($admin, 'sanctum')
         ->postJson("/api/projects/{$project->id}/start-development");
 
@@ -82,10 +82,10 @@ it('records the digital signature timestamp when the client accepts the quote', 
         ]);
 
     $response->assertStatus(200);
-    
+
     $project->refresh();
     expect($project->signed_at)->not->toBeNull();
     expect($project->contract_path)->not->toBeNull();
-    
+
     Storage::disk('private')->assertExists($project->contract_path);
 });

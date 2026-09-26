@@ -67,6 +67,7 @@ class AuthController extends Controller
      * Get the authenticated user details.
      *
      * @authenticated
+     *
      * @response 200 {
      *  "data": {
      *      "id": 1,
@@ -87,6 +88,7 @@ class AuthController extends Controller
      * Update the authenticated user's password.
      *
      * @authenticated
+     *
      * @bodyParam current_password string required The current password of the user. Example: E24bvHYMbAhp
      * @bodyParam password string required The new password. Example: new-password-123
      * @bodyParam password_confirmation string required The confirmation of the new password. Example: new-password-123

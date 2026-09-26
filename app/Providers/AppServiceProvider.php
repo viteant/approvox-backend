@@ -2,15 +2,15 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\ServiceProvider;
-use App\Events\ProjectStatusChanged;
-use App\Listeners\SendProjectStatusNotification;
 use App\Events\AdjustmentCreated;
-use App\Listeners\SendNewAdjustmentNotification;
 use App\Events\AdjustmentResolved;
+use App\Events\ProjectStatusChanged;
 use App\Listeners\SendAdjustmentResolvedNotification;
+use App\Listeners\SendNewAdjustmentNotification;
+use App\Listeners\SendProjectStatusNotification;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {

@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @mixin \App\Models\User
- * 
+ *
  * @responseField id integer The unique ID of the client contact.
  * @responseField name string Full name of the contact person.
  * @responseField email string Corporate email address.

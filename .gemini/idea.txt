@@ -1,0 +1,39 @@
+Quiero montar una aplicación para ello te explico el caso de uso que voy a aplicar:
+-Yo debería tener mi administrador donde puedo agregar:
+-Miembros de mi equipo con etiquetas (Developer, designer, etc)
+--Clientes
+--Proyectos
+-Cuando agregue un cliente este recibirá un correo electrónico para activar su cuenta (cambiar su contraseña)
+-Yo puedo crear un proyecto y asociarlo a un cliente.
+-El cliente puede crear un proyecto y cotizar.
+--Si yo creo el proyecto:
+-Tengo que ingresar los datos del proyecto.
+--Si hay una cotización, debo ingresar el valor.
+--Si no hay cotización debo indicar que el valor se está cotizando.
+--Si ya hay un valor fijado debo indicar la forma de pago:
+---Contraentrega (valor se paga completo al terminar el proyecto)
+---Pagos mensuales (recurrente o por determinados meses, hay que indicar el número de meses, el numero de meses * el valor da el total a pagar)
+---Diferidos (% del pago en determinadas fechas, indicar los meses de pago y el %, el valor del pago se divide en esos porcentajes que se deben pagar esos meses)
+---Por alcance (% del pago o valor por cada hito cumplido lo mismo que el anterior pero se definen hitos no meses)
+----Si el proyecto está por alcance debería poder indicar los hitos del proyecto (Ej. Página web terminada - 100 USD o 15%, AWS - 50 USD o 20%) y esto se debe validar con el valor total fijado.
+--Debo asociar el proyecto al cliente.
+--Ingresar los datos del proyecto.
+--Ingresar los miembros del equipo.
+-Si el cliente crea el proyecto:
+--Agrega los datos de su proyecto.
+--Si ya hay una tabla de precios para el cliente, puede seleccionar el valor desde esa tabla, sino el valor entra en cotización, el cliente puede poner un valor destinado que será discutido por el desarrollador, pero, también puede simplemente dejar que el desarrollador ponga el valor.
+--El cliente no puede sugerir términos de pago, esto será discutido con el desarollador/diseñador/etc. y modificado manualmente.
+--Debe ingresar su descripción, también puede ingresar puntos, estos ingresos deberían permitir incluso incluir imágenes, etc. 
+-Cuando envía el proyecto entra siempre en pendiente hasta que el desarrollador lo acepte.
+-La cotización es un proceso que debe quedar documentado y siempre, siempre, aceptado por el cliente. Normalmente el desarrollador pone el precio, el cliente el contra-precio, el desarrollador acepta o negocia y al final ajusta el precio. El ajuste lo acepta el cliente y se genera un pequeño contrato que el cliente deberá firmar (digitalmente o físicamente). Esto se guardará en los archivos del cliente.
+-El proceso de cotización debe estar documentado y visual para cada proyecto.
+-Durante el proyecto el cliente puede agregar ajustes o revisiones dentro de la plataforma, por ejemplo, sugerir colores, cambios, etc. Una vez el proyecto se haya cerrado el cliente no podrá agregar más ajustes. Estos ajustes pueden marcarse como terminados, pendientes, aplazados, etc.
+-Sería bueno que los ajustes que incluya el cliente se pongan en un canvas, además permita asociar esos cambios a miembros del equipo. En cierta manera monitoree el avance de los cambios, si son sugerencias deberían clasificarse de otra manera para ser tomadas en cuenta.
+-El proyecto general siempre entrará en 4 etapas: Cotizando -> Preparando -> Desarrollando -> Revisando -> Corrigiendo -> Aprobando -> Terminado.
+-Solo se pueden agregar ajustes o recomendaciones en las etapas Preparando y Revisando y aprobando, antes de eso el cliente no puede agregar cambios.
+-Aprobando puede pasar a corrigiendo, ya que solo cuando se apruebe por el cliente que los cambios están terminados pasará a la etapa final y se le indicará al usuario que se cerrará el proyecto.
+-En los datos que solo son visibles para el desarrollador debería estar el poder tener una fecha de entrega versus la fecha real. También un número de horas dedicadas al proyecto al día, sería bueno saber como se podría contar las horas que se dedica al proyecto, no como control sino como optimización de costos.
+-Es importante que esto se lleve a los miembros del equipo, al final debería saber cuánto generó por ese miembro del equipo versus cuánto se le pagó en consideración con el proyecto y las horas versus su sueldo.
+-Para más adelante quisiera incluso poder tener un análisis financiero de mis gastos versus lo que genero por mis proyectos.
+-Debe tener notificaciones al correo, es importante que las cosas más sensibles sean aprobadas por el cliente.
+-También el cliente debería poder ver su factura (más adelante incluir la opción de facturación).

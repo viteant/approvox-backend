@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @mixin \App\Models\User
- * 
+ *
  * @responseField id integer The unique ID of the team member.
  * @responseField name string Full name.
  * @responseField email string Email address.

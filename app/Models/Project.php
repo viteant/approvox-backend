@@ -9,9 +9,9 @@ use App\Exceptions\InvalidProjectTransitionException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
@@ -49,7 +49,7 @@ class Project extends Model
     public function finalizeQuotation(Quotation $quotation): void
     {
         if ($this->status !== ProjectStatus::QUOTING) {
-            throw new InvalidProjectTransitionException("Project must be in QUOTING status to finalize quotation.");
+            throw new InvalidProjectTransitionException('Project must be in QUOTING status to finalize quotation.');
         }
 
         $oldStatus = $this->status;
@@ -118,6 +118,7 @@ class Project extends Model
         'description',
         'status',
         'is_in_quotation',
+        'is_active',
         'agreed_price',
         'payment_term',
         'estimated_delivery_date',
@@ -138,12 +139,26 @@ class Project extends Model
             'status' => ProjectStatus::class,
             'payment_term' => \App\Enums\PaymentTerm::class,
             'is_in_quotation' => 'boolean',
+            'is_active' => 'boolean',
             'agreed_price' => 'decimal:2',
             'estimated_delivery_date' => 'date',
             'actual_delivery_date' => 'date',
             'total_hours_invested' => 'integer',
             'signed_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Project $project) {
+            if (! $project->isForceDeleting()) {
+                $project->update(['is_active' => false]);
+            }
+        });
+
+        static::restoring(function (Project $project) {
+            $project->is_active = true;
+        });
     }
 
     /**

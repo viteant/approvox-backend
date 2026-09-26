@@ -13,6 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string $description
  * @property \App\Enums\AdjustmentStatus $status
  * @property \App\Enums\AdjustmentType $type
+ * @property array|null $canvas_data
  */
 class AdjustmentResource extends JsonResource
 {
@@ -29,6 +30,7 @@ class AdjustmentResource extends JsonResource
             'description' => $this->description,
             'status' => $this->status->value,
             'type' => $this->type->value,
+            'canvas_data' => $this->canvas_data,
             'reportedBy' => new UserResource($this->whenLoaded('reportedByClient')),
         ];
     }

@@ -19,8 +19,7 @@ class PasswordResetMail extends Mailable implements ShouldQueue
     public function __construct(
         public string $name,
         public string $password,
-    ) {
-    }
+    ) {}
 
     /**
      * Get the message envelope.
@@ -42,10 +41,11 @@ class PasswordResetMail extends Mailable implements ShouldQueue
             with: [
                 'name' => $this->name,
                 'password' => $this->password,
-                'loginUrl' => config('app.frontend_url') . '/login',
+                'loginUrl' => config('app.frontend_url').'/login',
             ],
         );
     }
+
     /**
      * Get the attachments for the message.
      *

@@ -15,7 +15,6 @@ use App\Models\Adjustment;
 use App\Models\Project;
 use App\Models\Quotation;
 use App\Models\User;
-use App\Services\Financial\ProfitabilityService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
@@ -34,7 +33,7 @@ it('completes a full project lifecycle from invitation to final profitability', 
     $admin = User::factory()->create(['role' => UserRole::ADMIN]);
     $teamMember = User::factory()->create([
         'role' => UserRole::TEAM_MEMBER,
-        'hourly_rate' => 50.00
+        'hourly_rate' => 50.00,
     ]);
 
     // 2. Client Invitation & Activation
@@ -49,7 +48,7 @@ it('completes a full project lifecycle from invitation to final profitability', 
         ['user' => $client->id]
     );
 
-    $path = parse_url($activationUrl, PHP_URL_PATH) . '?' . parse_url($activationUrl, PHP_URL_QUERY);
+    $path = parse_url($activationUrl, PHP_URL_PATH).'?'.parse_url($activationUrl, PHP_URL_QUERY);
 
     $this->postJson($path, [
         'password' => 'SecurePass123!',
@@ -132,7 +131,7 @@ it('completes a full project lifecycle from invitation to final profitability', 
 
     $response->assertStatus(200);
     $summary = $response->json('summary');
-    
+
     // Revenue: 1800. Cost: 5 * 50 = 250. Profit: 1550. Margin: (1550/1800)*100 = 86.11%
     expect((float) $summary['total_cost'])->toBe(250.0);
     expect((float) $summary['gross_profit'])->toBe(1550.0);

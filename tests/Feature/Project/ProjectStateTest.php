@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\User;
-use App\Enums\UserRole;
-use App\Models\Project;
 use App\Enums\ProjectStatus;
+use App\Enums\UserRole;
 use App\Exceptions\InvalidProjectTransitionException;
+use App\Models\Project;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);

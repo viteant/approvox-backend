@@ -1,8 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Enums\UserRole;
-use App\Models\Project;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -61,7 +60,7 @@ it('validates required fields for project creation', function () {
         ->postJson('/api/projects', []);
 
     $response->assertStatus(422)
-        ->assertJsonValidationErrors(['client_id', 'title', 'payment_term']);
+        ->assertJsonValidationErrors(['client_id', 'title']);
 });
 
 it('validates that client_id must exist and belong to a user with client role', function () {

@@ -1,8 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Enums\UserRole;
-use App\Enums\ClientStatus;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,7 +17,7 @@ class UserFilteringTest extends TestCase
         $this->admin = User::factory()->create([
             'name' => 'Admin User',
             'role' => UserRole::ADMIN,
-            'is_active' => true
+            'is_active' => true,
         ]);
     }
 
@@ -69,13 +68,13 @@ class UserFilteringTest extends TestCase
             'name' => 'Client A',
             'company_name' => 'Acme Corp',
             'tax_id' => 'TAX123',
-            'role' => UserRole::CLIENT
+            'role' => UserRole::CLIENT,
         ]);
         User::factory()->create([
             'name' => 'Client B',
             'company_name' => 'Globex',
             'tax_id' => 'TAX456',
-            'role' => UserRole::CLIENT
+            'role' => UserRole::CLIENT,
         ]);
 
         // Search by company

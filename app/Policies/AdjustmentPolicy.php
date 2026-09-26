@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\Adjustment;
 use App\Models\Project;
 use App\Models\User;
-use App\Enums\UserRole;
 
 class AdjustmentPolicy
 {
@@ -16,8 +16,8 @@ class AdjustmentPolicy
      */
     public function view(User $user, Adjustment $adjustment): bool
     {
-        return $user->id === $adjustment->project->client_id || 
-               $user->role === UserRole::ADMIN || 
+        return $user->id === $adjustment->project->client_id ||
+               $user->role === UserRole::ADMIN ||
                $user->id === $adjustment->assigned_to_user_id;
     }
 

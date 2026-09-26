@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Milestone extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'project_id',
         'title',

@@ -10,9 +10,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 class ValidMilestoneTotals implements ValidationRule
 {
-    public function __construct(protected Project $project)
-    {
-    }
+    public function __construct(protected Project $project) {}
 
     /**
      * Run the validation rule.
@@ -22,7 +20,7 @@ class ValidMilestoneTotals implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! $this->project->areMilestonesValid()) {
-            $fail("The total sum of milestones must equal the project's agreed price ($" . $this->project->agreed_price . ") OR the total percentages must equal 100%.");
+            $fail("The total sum of milestones must equal the project's agreed price ($".$this->project->agreed_price.') OR the total percentages must equal 100%.');
         }
     }
 }

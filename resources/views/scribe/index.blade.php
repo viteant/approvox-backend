@@ -189,8 +189,17 @@
                     <a href="#projects">Projects</a>
                 </li>
                                     <ul id="tocify-subheader-projects" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="projects-POSTapi-projects">
+                                                    <li class="tocify-item level-2" data-unique="projects-GETapi-projects">
+                                <a href="#projects-GETapi-projects">List Projects</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="projects-POSTapi-projects">
                                 <a href="#projects-POSTapi-projects">Create a new project.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="projects-PATCHapi-projects--project_id-">
+                                <a href="#projects-PATCHapi-projects--project_id-">Update Project</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="projects-DELETEapi-projects--project_id-">
+                                <a href="#projects-DELETEapi-projects--project_id-">Soft Delete Project</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="projects-POSTapi-projects--project_id--start-development">
                                 <a href="#projects-POSTapi-projects--project_id--start-development">Move project to DEVELOPING status.</a>
@@ -206,7 +215,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: March 10, 2026</li>
+        <li>Last updated: March 12, 2026</li>
     </ul>
 </div>
 
@@ -250,7 +259,7 @@ Only allowed if the project status permits client feedback (e.g., REVIEWING).</p
     --form "title=Fix header alignment."\
     --form "type=CORRECTION"\
     --form "description=The header alignment is off by 5px on mobile."\
-    --form "files[]=@/private/var/folders/mc/sgz3_y1n32x84d25t5kphz6w0000gn/T/phpoqgvh5i5jcdi2EwrCKm" </code></pre></div>
+    --form "files[]=@/private/var/folders/mc/sgz3_y1n32x84d25t5kphz6w0000gn/T/phpkg8a4iga5ag0bXzK5hY" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -285,7 +294,7 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 37,
+        &quot;id&quot;: 45,
         &quot;title&quot;: &quot;Harum mollitia modi deserunt aut ab provident perspiciatis quo.&quot;,
         &quot;description&quot;: &quot;Aut adipisci quidem nostrum qui commodi incidunt iure. Et et modi ipsum nostrum. Autem et consequatur aut dolores enim non facere tempora.&quot;,
         &quot;status&quot;: &quot;PENDING&quot;,
@@ -503,14 +512,14 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 38,
+            &quot;id&quot;: 46,
             &quot;title&quot;: &quot;Aut ab provident perspiciatis quo omnis nostrum aut.&quot;,
             &quot;description&quot;: &quot;Nostrum qui commodi incidunt iure. Et et modi ipsum nostrum. Autem et consequatur aut dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.&quot;,
             &quot;status&quot;: &quot;PENDING&quot;,
             &quot;type&quot;: &quot;CORRECTION&quot;
         },
         {
-            &quot;id&quot;: 39,
+            &quot;id&quot;: 47,
             &quot;title&quot;: &quot;Ab reiciendis quia perspiciatis deserunt ducimus corrupti.&quot;,
             &quot;description&quot;: &quot;Quia maiores assumenda odit. Repellat officiis corporis nesciunt ut. Iure impedit molestiae ut rem est esse sint. Molestiae sunt suscipit doloribus fugiat ut aut.&quot;,
             &quot;status&quot;: &quot;PENDING&quot;,
@@ -674,7 +683,7 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 40,
+        &quot;id&quot;: 48,
         &quot;title&quot;: &quot;Quo omnis nostrum aut adipisci.&quot;,
         &quot;description&quot;: &quot;Qui commodi incidunt iure odit. Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora.&quot;,
         &quot;status&quot;: &quot;PENDING&quot;,
@@ -1195,24 +1204,24 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 278,
-            &quot;name&quot;: &quot;Ms. Elisabeth Okuneva&quot;,
-            &quot;email&quot;: &quot;gilbert32@example.com&quot;,
+            &quot;id&quot;: 314,
+            &quot;name&quot;: &quot;Sandy Reilly&quot;,
+            &quot;email&quot;: &quot;dawn31@example.net&quot;,
             &quot;companyName&quot;: null,
             &quot;taxId&quot;: null,
             &quot;status&quot;: &quot;active&quot;,
             &quot;isActive&quot;: true,
-            &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+            &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
         },
         {
-            &quot;id&quot;: 279,
-            &quot;name&quot;: &quot;Clara Cronin V&quot;,
-            &quot;email&quot;: &quot;wleuschke@example.net&quot;,
+            &quot;id&quot;: 315,
+            &quot;name&quot;: &quot;Miss Pearline Keeling MD&quot;,
+            &quot;email&quot;: &quot;concepcion.lindgren@example.net&quot;,
             &quot;companyName&quot;: null,
             &quot;taxId&quot;: null,
             &quot;status&quot;: &quot;active&quot;,
             &quot;isActive&quot;: true,
-            &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+            &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
         }
     ]
 }</code>
@@ -1421,14 +1430,14 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 280,
+        &quot;id&quot;: 316,
         &quot;name&quot;: &quot;Ms. Audra Crooks II&quot;,
-        &quot;email&quot;: &quot;hirthe.theo@example.com&quot;,
+        &quot;email&quot;: &quot;gilbert32@example.com&quot;,
         &quot;companyName&quot;: null,
         &quot;taxId&quot;: null,
         &quot;status&quot;: &quot;active&quot;,
         &quot;isActive&quot;: true,
-        &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+        &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
     }
 }</code>
  </pre>
@@ -1617,14 +1626,14 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 281,
+        &quot;id&quot;: 317,
         &quot;name&quot;: &quot;Ms. Audra Crooks II&quot;,
-        &quot;email&quot;: &quot;leo34@example.net&quot;,
+        &quot;email&quot;: &quot;hirthe.theo@example.com&quot;,
         &quot;companyName&quot;: null,
         &quot;taxId&quot;: null,
         &quot;status&quot;: &quot;active&quot;,
         &quot;isActive&quot;: true,
-        &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+        &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
     }
 }</code>
  </pre>
@@ -2153,22 +2162,22 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 282,
-            &quot;name&quot;: &quot;Mrs. Ardith Champlin&quot;,
-            &quot;email&quot;: &quot;hahn.manley@example.net&quot;,
+            &quot;id&quot;: 318,
+            &quot;name&quot;: &quot;Jazlyn Keebler&quot;,
+            &quot;email&quot;: &quot;ferne52@example.com&quot;,
             &quot;role&quot;: &quot;team_member&quot;,
             &quot;jobTitle&quot;: null,
             &quot;isActive&quot;: true,
-            &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+            &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
         },
         {
-            &quot;id&quot;: 283,
-            &quot;name&quot;: &quot;Darion Herzog MD&quot;,
-            &quot;email&quot;: &quot;rau.misty@example.net&quot;,
+            &quot;id&quot;: 319,
+            &quot;name&quot;: &quot;Mr. Carey Smitham&quot;,
+            &quot;email&quot;: &quot;tleuschke@example.net&quot;,
             &quot;role&quot;: &quot;team_member&quot;,
             &quot;jobTitle&quot;: null,
             &quot;isActive&quot;: true,
-            &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+            &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
         }
     ]
 }</code>
@@ -2380,13 +2389,13 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 284,
+        &quot;id&quot;: 320,
         &quot;name&quot;: &quot;Ms. Audra Crooks II&quot;,
-        &quot;email&quot;: &quot;pfritsch@example.com&quot;,
+        &quot;email&quot;: &quot;leo34@example.net&quot;,
         &quot;role&quot;: &quot;team_member&quot;,
         &quot;jobTitle&quot;: null,
         &quot;isActive&quot;: true,
-        &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+        &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
     }
 }</code>
  </pre>
@@ -2590,13 +2599,13 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 285,
+        &quot;id&quot;: 321,
         &quot;name&quot;: &quot;Ms. Audra Crooks II&quot;,
-        &quot;email&quot;: &quot;christian51@example.com&quot;,
+        &quot;email&quot;: &quot;pfritsch@example.com&quot;,
         &quot;role&quot;: &quot;team_member&quot;,
         &quot;jobTitle&quot;: null,
         &quot;isActive&quot;: true,
-        &quot;createdAt&quot;: &quot;2026-03-10T16:46:13.000000Z&quot;
+        &quot;createdAt&quot;: &quot;2026-03-12T17:38:54.000000Z&quot;
     }
 }</code>
  </pre>
@@ -4388,7 +4397,146 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
     <p>Endpoints for managing projects.</p>
 
-                                <h2 id="projects-POSTapi-projects">Create a new project.</h2>
+                                <h2 id="projects-GETapi-projects">List Projects</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Get a list of all projects.
+Supports pagination.</p>
+
+<span id="example-requests-GETapi-projects">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/projects" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/projects"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-projects">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 49,
+            &quot;title&quot;: &quot;Eius et animi quos velit et.&quot;,
+            &quot;description&quot;: &quot;Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.&quot;,
+            &quot;status&quot;: &quot;cancelled&quot;,
+            &quot;agreedPrice&quot;: &quot;558.58&quot;,
+            &quot;isLocked&quot;: false
+        },
+        {
+            &quot;id&quot;: 50,
+            &quot;title&quot;: &quot;Tempora ex voluptatem laboriosam praesentium quis.&quot;,
+            &quot;description&quot;: &quot;Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.&quot;,
+            &quot;status&quot;: &quot;reviewing&quot;,
+            &quot;agreedPrice&quot;: &quot;4095.48&quot;,
+            &quot;isLocked&quot;: false
+        }
+    ]
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-projects" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-projects"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-projects"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-projects" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-projects">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-projects" data-method="GET"
+      data-path="api/projects"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-projects', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-projects"
+                    onclick="tryItOut('GETapi-projects');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-projects"
+                    onclick="cancelTryOut('GETapi-projects');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-projects"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/projects</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-projects"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-projects"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="projects-POSTapi-projects">Create a new project.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -4600,7 +4748,345 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <br>
 <p>Indicates if the project status allows client feedback.</p>
         </div>
-                        <h2 id="projects-POSTapi-projects--project_id--start-development">Move project to DEVELOPING status.</h2>
+                        <h2 id="projects-PATCHapi-projects--project_id-">Update Project</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Update general information about a project (title, description).
+Only admins can edit projects.</p>
+
+<span id="example-requests-PATCHapi-projects--project_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "http://localhost:8000/api/projects/16" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"title\": \"Approvox New Title\",
+    \"description\": \"Updated description...\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/projects/16"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "title": "Approvox New Title",
+    "description": "Updated description..."
+};
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-projects--project_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;Approvox New Title&quot;,
+        &quot;status&quot;: &quot;PENDING&quot;,
+        &quot;isLocked&quot;: false,
+        &quot;canAcceptAdjustments&quot;: false,
+        &quot;client&quot;: {
+            &quot;id&quot;: 2,
+            &quot;name&quot;: &quot;Acme Corp&quot;
+        }
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PATCHapi-projects--project_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-projects--project_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-projects--project_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-projects--project_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-projects--project_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-projects--project_id-" data-method="PATCH"
+      data-path="api/projects/{project_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-projects--project_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-projects--project_id-"
+                    onclick="tryItOut('PATCHapi-projects--project_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-projects--project_id-"
+                    onclick="cancelTryOut('PATCHapi-projects--project_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-projects--project_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/projects/{project_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-projects--project_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-projects--project_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>project_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="project_id"                data-endpoint="PATCHapi-projects--project_id-"
+               value="16"
+               data-component="url">
+    <br>
+<p>The ID of the project. Example: <code>16</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>project</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="project"                data-endpoint="PATCHapi-projects--project_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the project. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="PATCHapi-projects--project_id-"
+               value="Approvox New Title"
+               data-component="body">
+    <br>
+<p>The new title. Example: <code>Approvox New Title</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PATCHapi-projects--project_id-"
+               value="Updated description..."
+               data-component="body">
+    <br>
+<p>The new description. Example: <code>Updated description...</code></p>
+        </div>
+        </form>
+
+                    <h2 id="projects-DELETEapi-projects--project_id-">Soft Delete Project</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Move a project to the trash and toggle its active status to false.</p>
+
+<span id="example-requests-DELETEapi-projects--project_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost:8000/api/projects/16" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/projects/16"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-projects--project_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Project soft deleted successfully.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-projects--project_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-projects--project_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-projects--project_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-projects--project_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-projects--project_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-projects--project_id-" data-method="DELETE"
+      data-path="api/projects/{project_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-projects--project_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-projects--project_id-"
+                    onclick="tryItOut('DELETEapi-projects--project_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-projects--project_id-"
+                    onclick="cancelTryOut('DELETEapi-projects--project_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-projects--project_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/projects/{project_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-projects--project_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-projects--project_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>project_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="project_id"                data-endpoint="DELETEapi-projects--project_id-"
+               value="16"
+               data-component="url">
+    <br>
+<p>The ID of the project. Example: <code>16</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>project</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="project"                data-endpoint="DELETEapi-projects--project_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the project. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="projects-POSTapi-projects--project_id--start-development">Move project to DEVELOPING status.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>

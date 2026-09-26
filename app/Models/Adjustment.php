@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Adjustment extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'project_id',
         'reported_by_client_id',
@@ -22,6 +23,7 @@ class Adjustment extends Model
         'description',
         'status',
         'type',
+        'canvas_data',
     ];
 
     /**
@@ -32,6 +34,7 @@ class Adjustment extends Model
         return [
             'status' => AdjustmentStatus::class,
             'type' => AdjustmentType::class,
+            'canvas_data' => 'array',
         ];
     }
 

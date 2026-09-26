@@ -8,6 +8,47 @@ endpoints:
   -
     custom: []
     httpMethods:
+      - GET
+    uri: api/projects
+    metadata:
+      custom: []
+      groupName: Projects
+      groupDescription: |-
+
+        Endpoints for managing projects.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List Projects'
+      description: |-
+        Get a list of all projects.
+        Supports pagination.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":[{"id":49,"title":"Eius et animi quos velit et.","description":"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.","status":"cancelled","agreedPrice":"558.58","isLocked":false},{"id":50,"title":"Tempora ex voluptatem laboriosam praesentium quis.","description":"Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.","status":"reviewing","agreedPrice":"4095.48","isLocked":false}]}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
       - POST
     uri: api/projects
     metadata:
@@ -120,6 +161,171 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/projects/{project_id}'
+    metadata:
+      custom: []
+      groupName: Projects
+      groupDescription: |-
+
+        Endpoints for managing projects.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update Project'
+      description: |-
+        Update general information about a project (title, description).
+        Only admins can edit projects.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_id:
+        custom: []
+        name: project_id
+        description: 'The ID of the project.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      project:
+        custom: []
+        name: project
+        description: 'The ID of the project.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      project_id: 16
+      project: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: 'The new title.'
+        required: false
+        example: 'Approvox New Title'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'The new description.'
+        required: false
+        example: 'Updated description...'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      title: 'Approvox New Title'
+      description: 'Updated description...'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "data": {
+             "id": 1,
+             "title": "Approvox New Title",
+             "status": "PENDING",
+             "isLocked": false,
+             "canAcceptAdjustments": false,
+             "client": { "id": 2, "name": "Acme Corp" }
+           }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/projects/{project_id}'
+    metadata:
+      custom: []
+      groupName: Projects
+      groupDescription: |-
+
+        Endpoints for managing projects.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Soft Delete Project'
+      description: 'Move a project to the trash and toggle its active status to false.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      project_id:
+        custom: []
+        name: project_id
+        description: 'The ID of the project.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      project:
+        custom: []
+        name: project
+        description: 'The ID of the project.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      project_id: 16
+      project: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "message": "Project soft deleted successfully."
+          }
+        headers: []
+        description: ''
+    responseFields: []
     auth: []
     controller: null
     method: null

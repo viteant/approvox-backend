@@ -9,7 +9,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\DashboardResource;
 use App\Services\Admin\DashboardService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 
 /**
  * @group Admin

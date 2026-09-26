@@ -17,7 +17,7 @@ class UpdateTeamRequest extends FormRequest
     public function rules(): array
     {
         $userId = $this->route('user')?->id;
-        
+
         return [
             'name' => ['sometimes', 'string', 'max:255'],
             'email' => ['sometimes', 'string', 'email', 'max:255', \Illuminate\Validation\Rule::unique('users')->ignore($userId)],
@@ -26,7 +26,7 @@ class UpdateTeamRequest extends FormRequest
             'hourly_rate' => [
                 'sometimes',
                 'numeric',
-                'min:0'
+                'min:0',
             ],
         ];
     }

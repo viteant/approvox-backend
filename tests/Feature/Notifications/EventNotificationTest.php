@@ -1,22 +1,19 @@
 <?php
 
-use App\Models\User;
-use App\Enums\UserRole;
-use App\Models\Project;
-use App\Models\Adjustment;
-use App\Models\Quotation;
-use App\Enums\ProjectStatus;
 use App\Enums\AdjustmentStatus;
+use App\Enums\ProjectStatus;
 use App\Enums\QuotationStatus;
-use App\Events\ProjectStatusChanged;
+use App\Enums\UserRole;
 use App\Events\AdjustmentCreated;
 use App\Events\AdjustmentResolved;
-use App\Notifications\ProjectStatusNotification;
-use App\Notifications\NewAdjustmentNotification;
-use App\Notifications\AdjustmentResolvedNotification;
+use App\Events\ProjectStatusChanged;
+use App\Models\Adjustment;
+use App\Models\Project;
+use App\Models\Quotation;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
@@ -27,18 +24,18 @@ it('dispatches ProjectStatusChanged event and sends notification when project is
     $client = User::factory()->create(['role' => UserRole::CLIENT, 'is_active' => true]);
     $project = Project::factory()->create([
         'client_id' => $client->id,
-        'status' => ProjectStatus::QUOTING
+        'status' => ProjectStatus::QUOTING,
     ]);
 
     $quotation = Quotation::factory()->create([
         'project_id' => $project->id,
         'status' => QuotationStatus::DRAFTED,
-        'final_price' => 5000
+        'final_price' => 5000,
     ]);
 
     $response = $this->actingAs($client, 'sanctum')
         ->postJson("/api/quotations/{$quotation->id}/accept", [
-            'final_price' => 5000
+            'final_price' => 5000,
         ]);
 
     $response->assertOk();
@@ -52,14 +49,14 @@ it('dispatches AdjustmentCreated event when a client reports feedback', function
     $client = User::factory()->create(['role' => UserRole::CLIENT, 'is_active' => true]);
     $project = Project::factory()->create([
         'client_id' => $client->id,
-        'status' => ProjectStatus::REVIEWING
+        'status' => ProjectStatus::REVIEWING,
     ]);
 
     $response = $this->actingAs($client, 'sanctum')
         ->postJson("/api/projects/{$project->id}/adjustments", [
             'title' => 'Fix the header',
             'type' => 'CORRECTION',
-            'description' => 'It is overlapping'
+            'description' => 'It is overlapping',
         ]);
 
     $response->assertStatus(201);
@@ -75,7 +72,7 @@ it('dispatches AdjustmentResolved event when an adjustment is resolved', functio
 
     $response = $this->actingAs($admin, 'sanctum')
         ->patchJson("/api/adjustments/{$adjustment->id}", [
-            'status' => 'RESOLVED'
+            'status' => 'RESOLVED',
         ]);
 
     $response->assertOk();

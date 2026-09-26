@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\URL;
@@ -20,7 +19,7 @@ it('activates a client account with a valid signed URL', function () {
     );
 
     // Get the path part for postJson
-    $path = parse_url($activationUrl, PHP_URL_PATH) . '?' . parse_url($activationUrl, PHP_URL_QUERY);
+    $path = parse_url($activationUrl, PHP_URL_PATH).'?'.parse_url($activationUrl, PHP_URL_QUERY);
 
     $response = $this->postJson($path, [
         'password' => 'new-password-123',
@@ -47,8 +46,8 @@ it('forbids activation if the signature is invalid or tampered with', function (
     );
 
     // Tamper with the signature
-    $tamperedUrl = $activationUrl . 'tampered';
-    $path = parse_url($tamperedUrl, PHP_URL_PATH) . '?' . parse_url($tamperedUrl, PHP_URL_QUERY);
+    $tamperedUrl = $activationUrl.'tampered';
+    $path = parse_url($tamperedUrl, PHP_URL_PATH).'?'.parse_url($tamperedUrl, PHP_URL_QUERY);
 
     $response = $this->postJson($path, [
         'password' => 'new-password-123',
@@ -69,7 +68,7 @@ it('validates the password requirements during activation', function () {
         ['user' => $user->id]
     );
 
-    $path = parse_url($activationUrl, PHP_URL_PATH) . '?' . parse_url($activationUrl, PHP_URL_QUERY);
+    $path = parse_url($activationUrl, PHP_URL_PATH).'?'.parse_url($activationUrl, PHP_URL_QUERY);
 
     $response = $this->postJson($path, [
         'password' => 'short',

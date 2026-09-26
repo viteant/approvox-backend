@@ -8,7 +8,6 @@ use App\Enums\AdjustmentStatus;
 use App\Enums\MilestoneStatus;
 use App\Enums\ProjectStatus;
 use App\Enums\UserRole;
-use App\Models\Adjustment;
 use App\Models\Milestone;
 use App\Models\Project;
 use App\Models\TimeLog;
@@ -40,7 +39,7 @@ class DashboardService
             ->groupBy('status')
             ->get()
             ->mapWithKeys(fn ($item) => [
-                ($item->status instanceof ProjectStatus ? $item->status->value : $item->status) => (int) $item->count
+                ($item->status instanceof ProjectStatus ? $item->status->value : $item->status) => (int) $item->count,
             ])
             ->all();
     }
@@ -84,9 +83,6 @@ class DashboardService
             ->all();
     }
 
-    /**
-     * @return float
-     */
     private function getRevenueForecast(): float
     {
         return (float) Milestone::query()

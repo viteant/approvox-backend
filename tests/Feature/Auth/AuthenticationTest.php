@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 
@@ -62,7 +61,7 @@ it('allows an authenticated user to logout', function () {
 
     $token = $user->createToken('test_token')->plainTextToken;
 
-    $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+    $response = $this->withHeader('Authorization', 'Bearer '.$token)
         ->postJson('/api/logout');
 
     $response->assertStatus(200)

@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Resources\Admin\ClientResource;
-use App\Models\User;
-use App\Enums\UserRole;
 use App\Enums\ClientStatus;
 use App\Enums\ProjectStatus;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use App\Enums\UserRole;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreClientRequest;
 use App\Http\Requests\Admin\UpdateClientRequest;
+use App\Http\Resources\Admin\ClientResource;
+use App\Mail\AdminProvisionedMail;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\AdminProvisionedMail; // Reusing logic or creating new welcome mail if needed
+use Illuminate\Support\Facades\Mail; // Reusing logic or creating new welcome mail if needed
 
 /**
  * @group Admin / Client Management
@@ -27,18 +26,20 @@ class ClientController extends Controller
 {
     /**
      * List Clients
-     * 
+     *
      * Get a list of all clients in the system.
      * Supports searching, sorting, and pagination.
-     * 
+     *
      * @authenticated
+     *
      * @queryParam search string Filter by name, email, company name, or tax ID. Example: Acme
      * @queryParam is_active boolean Filter by active status. Omit to return all. Example: true
      * @queryParam sort_by string Field to sort by (name, company_name, client_status, is_active, created_at). Default: created_at. Example: company_name
      * @queryParam sort_order string Sort direction (asc, desc). Default: desc. Example: asc
      * @queryParam per_page integer Items per page. Default: 15. Example: 25
-     * 
+     *
      * @apiResourceCollection App\Http\Resources\Admin\ClientResource
+     *
      * @apiResourceModel App\Models\User
      */
     public function index(Request $request): AnonymousResourceCollection
@@ -79,12 +80,13 @@ class ClientController extends Controller
 
     /**
      * Create Client
-     * 
+     *
      * Create a new client. This will auto-generate a password and send a welcome email.
-     * 
+     *
      * @authenticated
-     * 
+     *
      * @apiResource App\Http\Resources\Admin\ClientResource
+     *
      * @apiResourceModel App\Models\User
      */
     public function store(StoreClientRequest $request): ClientResource
@@ -115,6 +117,7 @@ class ClientController extends Controller
      * You can also change the `client_status` to re-activate or deactivate a client through this endpoint.
      *
      * @authenticated
+     *
      * @urlParam user int required The ID of the client to update. Example: 2
      *
      * @bodyParam name string The full name of the client contact person. Example: Alice Smith
@@ -124,6 +127,7 @@ class ClientController extends Controller
      * @bodyParam client_status string The client status (`ACTIVE` or `INACTIVE`). Example: ACTIVE
      *
      * @apiResource App\Http\Resources\Admin\ClientResource
+     *
      * @apiResourceModel App\Models\User
      *
      * @response 403 {
@@ -134,7 +138,7 @@ class ClientController extends Controller
     {
         $this->authorize('manage', User::class);
 
-        if (!$user->isClient()) {
+        if (! $user->isClient()) {
             abort(403, 'User is not a client.');
         }
 
@@ -145,12 +149,12 @@ class ClientController extends Controller
 
     /**
      * Deactivate Client
-     * 
-     * Deactivate a client instead of deleting them. 
+     *
+     * Deactivate a client instead of deleting them.
      * This will automatically transition all their active projects to `CANCELLED`.
-     * 
+     *
      * @authenticated
-     * 
+     *
      * @response 200 {
      *  "message": "Client deactivated successfully."
      * }
@@ -162,7 +166,7 @@ class ClientController extends Controller
     {
         $this->authorize('manage', $user);
 
-        if (!$user->role || $user->role->value !== UserRole::CLIENT->value) {
+        if (! $user->role || $user->role->value !== UserRole::CLIENT->value) {
             return response()->json(['message' => 'User is not a client.'], 403);
         }
 
@@ -183,8 +187,9 @@ class ClientController extends Controller
      * emailed to the client, and they will be forced to change it on their next login.
      *
      * @authenticated
+     *
      * @urlParam user int required The ID of the client. Example: 2
-     * 
+     *
      * @response 200 {
      *  "message": "Password reset successfully. An email has been sent to the client."
      * }
@@ -193,7 +198,7 @@ class ClientController extends Controller
     {
         $this->authorize('manage', User::class);
 
-        if (!$user->isClient()) {
+        if (! $user->isClient()) {
             return response()->json(['message' => 'User is not a client.'], 403);
         }
 

@@ -32,8 +32,8 @@ class ProjectFinancialService
 
         throw ValidationException::withMessages([
             'milestones' => [
-                "The total sum of milestones must equal the project's agreed price ($" . $agreedPrice . ") OR the total percentages must equal 100%. Current sum: $" . $fixedTotal . ", Current percentage: " . $percentageTotal . "%",
+                "Milestone totals ({$fixedTotal}) do not match the agreed price ({$agreedPrice}).",
             ],
-        ]);
+        ])->errorBag('milestones');
     }
 }

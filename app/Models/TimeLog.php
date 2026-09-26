@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TimeLog extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'project_id',
         'user_id',
@@ -29,9 +30,10 @@ class TimeLog extends Model
             'hours_spent' => 'decimal:2',
         ];
     }
+
     /**
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @param int $projectId
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  int  $projectId
      * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeForProject($query, $projectId)

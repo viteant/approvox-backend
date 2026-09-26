@@ -15,8 +15,8 @@ class GenerateProjectContractAction
         $contractContent = "CONTRACT AGREEMENT\n\n";
         $contractContent .= "Project: {$project->title}\n";
         $contractContent .= "Client ID: {$project->client_id}\n";
-        $contractContent .= "Agreed Price: " . (string) $project->agreed_price . "\n";
-        $contractContent .= "Signed at: " . now()->toDateTimeString() . "\n";
+        $contractContent .= 'Agreed Price: '.(string) $project->agreed_price."\n";
+        $contractContent .= 'Signed at: '.now()->toDateTimeString()."\n";
         $contractContent .= "\nDigital Signature recorded via Approvox.";
 
         $fileName = "contracts/project_{$project->id}_contract.txt";

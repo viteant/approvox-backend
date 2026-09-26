@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Admin;
 
-use App\Models\User;
-use App\Models\Project;
-use App\Enums\UserRole;
 use App\Enums\ClientStatus;
 use App\Enums\ProjectStatus;
+use App\Enums\UserRole;
+use App\Models\Project;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,18 +22,18 @@ class ClientManagementTest extends TestCase
         $client = User::factory()->create([
             'role' => UserRole::CLIENT,
             'is_active' => true,
-            'client_status' => ClientStatus::ACTIVE
+            'client_status' => ClientStatus::ACTIVE,
         ]);
 
         $project = Project::factory()->create([
             'client_id' => $client->id,
-            'status' => ProjectStatus::DEVELOPING
+            'status' => ProjectStatus::DEVELOPING,
         ]);
 
         $response = $this->withoutExceptionHandling()
             ->actingAs($admin)
             ->deleteJson("/api/admin/clients/{$client->id}");
-        
+
         $response->assertStatus(200);
 
         $client->refresh();

@@ -3,10 +3,9 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\UserRole;
-use App\Models\User;
 use App\Mail\PasswordResetMail;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -15,7 +14,9 @@ class PasswordResetTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $teamMember;
+
     private User $client;
 
     protected function setUp(): void
@@ -37,7 +38,7 @@ class PasswordResetTest extends TestCase
         $response = $this->actingAs($this->admin)->postJson("/api/admin/team/{$this->teamMember->id}/reset-password");
 
         $response->assertStatus(200)
-                 ->assertJsonFragment(['message' => 'Password reset successfully. An email has been sent to the user.']);
+            ->assertJsonFragment(['message' => 'Password reset successfully. An email has been sent to the user.']);
 
         $this->teamMember->refresh();
         $this->assertTrue($this->teamMember->force_password_change);
@@ -54,7 +55,7 @@ class PasswordResetTest extends TestCase
         $response = $this->actingAs($this->admin)->postJson("/api/admin/clients/{$this->client->id}/reset-password");
 
         $response->assertStatus(200)
-                 ->assertJsonFragment(['message' => 'Password reset successfully. An email has been sent to the client.']);
+            ->assertJsonFragment(['message' => 'Password reset successfully. An email has been sent to the client.']);
 
         $this->client->refresh();
         $this->assertTrue($this->client->force_password_change);

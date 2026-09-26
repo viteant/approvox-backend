@@ -14,9 +14,7 @@ class ClientInvitationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public string $activationUrl)
-    {
-    }
+    public function __construct(public string $activationUrl) {}
 
     public function envelope(): Envelope
     {

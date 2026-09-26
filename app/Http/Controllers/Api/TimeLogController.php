@@ -7,10 +7,8 @@ namespace App\Http\Controllers\Api;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
-use App\Models\TimeLog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 /**
  * @group Financials
@@ -20,11 +18,13 @@ class TimeLogController extends Controller
     /**
      * Log Time
      *
-     * Record hours spent on a specific project. 
+     * Record hours spent on a specific project.
      * Only allowed for Admin and Team Member roles.
      *
      * @authenticated
+     *
      * @urlParam project int required The ID of the project. Example: 1
+     *
      * @bodyParam hours_spent float required The number of hours spent. Example: 2.5
      * @bodyParam date date required The date of the work. Example: 2024-03-08
      * @bodyParam description string required Brief description of work done. Example: Bug fixing in Auth module.
@@ -43,6 +43,13 @@ class TimeLogController extends Controller
             return response()->json([
                 'message' => 'Only admins and team members can log time.',
             ], 403);
+        }
+
+        // Status Guard: Only allowed during DEVELOPING or REVIEWING
+        if (! in_array($project->status, [\App\Enums\ProjectStatus::DEVELOPING, \App\Enums\ProjectStatus::REVIEWING])) {
+            return response()->json([
+                'message' => 'Time logs are only allowed during DEVELOPING or REVIEWING statuses.',
+            ], 422);
         }
 
         $validated = $request->validate([
@@ -68,6 +75,7 @@ class TimeLogController extends Controller
      * Get a financial summary for a project, including income, costs, and profit margin.
      *
      * @authenticated
+     *
      * @urlParam project int required The ID of the project. Example: 1
      *
      * @response 200 {
@@ -79,8 +87,14 @@ class TimeLogController extends Controller
      *  }
      * }
      */
-    public function showProfitability(Project $project, \App\Services\Financial\ProfitabilityService $profitabilityService): JsonResponse
+    public function showProfitability(Project $project, \App\Services\Financial\ProfitabilityService $profitabilityService, Request $request): JsonResponse
     {
+        if (! $request->user()->isAdmin()) {
+            return response()->json([
+                'message' => 'This endpoint is only available for administrators.',
+            ], 403);
+        }
+
         return response()->json([
             'summary' => $profitabilityService->getProjectSummary($project),
         ]);

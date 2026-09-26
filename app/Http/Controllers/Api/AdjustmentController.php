@@ -9,14 +9,11 @@ use App\Enums\AdjustmentType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdjustmentResource;
 use App\Models\Adjustment;
-use App\Models\Attachment;
 use App\Models\Project;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * @group Adjustments
@@ -40,8 +37,11 @@ class AdjustmentController extends Controller implements HasMiddleware
      * Get all adjustments (feedback items) for a specific project.
      *
      * @authenticated
+     *
      * @apiResourceCollection App\Http\Resources\AdjustmentResource
+     *
      * @apiResourceModel App\Models\Adjustment
+     *
      * @urlParam project int required The ID of the project. Example: 1
      */
     public function index(Project $project): \Illuminate\Http\Resources\Json\AnonymousResourceCollection
@@ -58,9 +58,13 @@ class AdjustmentController extends Controller implements HasMiddleware
      * Only allowed if the project status permits client feedback (e.g., REVIEWING).
      *
      * @authenticated
+     *
      * @apiResource App\Http\Resources\AdjustmentResource
+     *
      * @apiResourceModel App\Models\Adjustment
+     *
      * @urlParam project int required The ID of the project. Example: 1
+     *
      * @bodyParam title string required The short title of the adjustment. Example: Fix header alignment.
      * @bodyParam type string required The type of adjustment (CORRECTION or SUGGESTION). Example: CORRECTION
      * @bodyParam description string required Detailed explanation of the requested change. Example: The header alignment is off by 5px on mobile.
@@ -83,6 +87,7 @@ class AdjustmentController extends Controller implements HasMiddleware
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', \Illuminate\Validation\Rule::enum(AdjustmentType::class)],
             'description' => ['required', 'string'],
+            'canvas_data' => ['sometimes', 'nullable', 'array'],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ]);
@@ -91,6 +96,7 @@ class AdjustmentController extends Controller implements HasMiddleware
             'title' => $validated['title'],
             'type' => $validated['type'],
             'description' => $validated['description'],
+            'canvas_data' => $validated['canvas_data'] ?? null,
             'status' => AdjustmentStatus::PENDING,
             'reported_by_client_id' => $request->user()->id,
         ]);
@@ -120,9 +126,13 @@ class AdjustmentController extends Controller implements HasMiddleware
      * Used by Admin or Assigned User to move adjustments through the Kanban board.
      *
      * @authenticated
+     *
      * @apiResource App\Http\Resources\AdjustmentResource
+     *
      * @apiResourceModel App\Models\Adjustment
+     *
      * @urlParam adjustment int required The ID of the adjustment. Example: 1
+     *
      * @bodyParam status string The new status (PENDING, IN_PROGRESS, RESOLVED). Example: IN_PROGRESS
      * @bodyParam assigned_to_user_id int The ID of the team member assigned to fix this. Example: 3
      *
@@ -141,6 +151,7 @@ class AdjustmentController extends Controller implements HasMiddleware
         $validated = $request->validate([
             'status' => ['sometimes', \Illuminate\Validation\Rule::enum(AdjustmentStatus::class)],
             'assigned_to_user_id' => ['sometimes', 'nullable', 'exists:users,id'],
+            'canvas_data' => ['sometimes', 'nullable', 'array'],
         ]);
 
         $oldStatus = $adjustment->status;

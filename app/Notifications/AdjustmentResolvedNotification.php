@@ -14,9 +14,7 @@ class AdjustmentResolvedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(public Adjustment $adjustment)
-    {
-    }
+    public function __construct(public Adjustment $adjustment) {}
 
     public function via(object $notifiable): array
     {

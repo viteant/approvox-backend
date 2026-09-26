@@ -6,11 +6,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Projects\GenerateProjectContractAction;
 use App\Http\Controllers\Controller;
-use App\Models\Quotation;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-
 use App\Http\Resources\ProjectResource;
+use App\Models\Quotation;
+use Illuminate\Http\Request;
 
 /**
  * @group Financials
@@ -23,7 +21,9 @@ class QuotationController extends Controller
      * Sets the final price, moves project to PREPARING, and generates the digital contract.
      *
      * @authenticated
+     *
      * @urlParam quotation int required The ID of the quotation. Example: 1
+     *
      * @bodyParam final_price float required The agreed final price. Example: 1250.00
      *
      * @response 200 {
@@ -42,10 +42,10 @@ class QuotationController extends Controller
         ]);
 
         $quotation->accept((float) $request->final_price);
-        
+
         $project = $quotation->project;
         $project->finalizeQuotation($quotation);
-        
+
         $generateContract->execute($project, $quotation);
 
         return new ProjectResource($project->fresh()->load(['client', 'milestones']));

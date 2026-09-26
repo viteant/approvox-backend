@@ -1,12 +1,12 @@
 <?php
 
-use App\Models\User;
-use App\Enums\UserRole;
-use App\Models\Project;
-use App\Models\Adjustment;
-use App\Enums\ProjectStatus;
 use App\Enums\AdjustmentStatus;
 use App\Enums\AdjustmentType;
+use App\Enums\ProjectStatus;
+use App\Enums\UserRole;
+use App\Models\Adjustment;
+use App\Models\Project;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -23,6 +23,7 @@ it('allows a client to create an adjustment during the REVIEWING stage', functio
             'title' => 'Fix the logo size',
             'type' => AdjustmentType::CORRECTION->value,
             'description' => 'The logo is too small in the header.',
+            'canvas_data' => ['x' => 100, 'y' => 200, 'color' => '#f00'],
         ]);
 
     $response->assertStatus(201);
@@ -30,6 +31,7 @@ it('allows a client to create an adjustment during the REVIEWING stage', functio
         'title' => 'Fix the logo size',
         'project_id' => $project->id,
         'reported_by_client_id' => $client->id,
+        'canvas_data' => json_encode(['x' => 100, 'y' => 200, 'color' => '#f00']),
     ]);
 });
 
@@ -87,16 +89,16 @@ it('transitions the adjustment status correctly', function () {
 it('returns the adjustment board grouped by status', function () {
     $admin = User::factory()->create(['role' => UserRole::ADMIN, 'is_active' => true]);
     $project = Project::factory()->create();
-    
+
     Adjustment::factory()->create([
-        'project_id' => $project->id, 
+        'project_id' => $project->id,
         'status' => AdjustmentStatus::PENDING,
-        'reported_by_client_id' => User::factory()->create(['role' => UserRole::CLIENT])->id
+        'reported_by_client_id' => User::factory()->create(['role' => UserRole::CLIENT])->id,
     ]);
     Adjustment::factory()->create([
-        'project_id' => $project->id, 
+        'project_id' => $project->id,
         'status' => AdjustmentStatus::IN_PROGRESS,
-        'reported_by_client_id' => User::factory()->create(['role' => UserRole::CLIENT])->id
+        'reported_by_client_id' => User::factory()->create(['role' => UserRole::CLIENT])->id,
     ]);
 
     $response = $this->actingAs($admin, 'sanctum')

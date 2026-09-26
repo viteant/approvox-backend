@@ -1,21 +1,21 @@
 <?php
 
-use App\Models\User;
 use App\Enums\UserRole;
 use App\Models\Project;
 use App\Models\TimeLog;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 it('calculates total project cost correctly based on team member rates', function () {
     $project = Project::factory()->create(['agreed_price' => 5000]);
-    
+
     $dev1 = User::factory()->create([
         'role' => UserRole::TEAM_MEMBER,
         'hourly_rate' => 50,
     ]);
-    
+
     $dev2 = User::factory()->create([
         'role' => UserRole::TEAM_MEMBER,
         'hourly_rate' => 100,
@@ -55,7 +55,7 @@ it('prevents a client from logging time', function () {
 it('returns accurate profit margins in the summary', function () {
     $admin = User::factory()->create(['role' => UserRole::ADMIN, 'is_active' => true]);
     $project = Project::factory()->create(['agreed_price' => 1000]);
-    
+
     $dev = User::factory()->create([
         'role' => UserRole::TEAM_MEMBER,
         'hourly_rate' => 100,
@@ -78,6 +78,6 @@ it('returns accurate profit margins in the summary', function () {
                 'total_cost' => 500,
                 'gross_profit' => 500,
                 'margin_percentage' => 50,
-            ]
+            ],
         ]);
 });
